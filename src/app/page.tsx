@@ -40,7 +40,7 @@ export default function HubPage() {
               <Calculator className="h-5 w-5" />
             </div>
             <span className="text-lg font-bold tracking-tight text-slate-900">
-              Ledger<span className="text-emerald-600">Mint</span>
+              Fisc<span className="text-emerald-600">Mint</span>
             </span>
           </Link>
 
@@ -67,7 +67,7 @@ export default function HubPage() {
             className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-            LedgerMint Pro
+            FiscGrid Pro
           </button>
         </div>
       </header>
@@ -166,7 +166,7 @@ export default function HubPage() {
       </main>
 
       <footer className="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} LedgerMint — Operated by PT THE LARP STUDIO •{" "}
+        © {new Date().getFullYear()} FiscGrid — Operated by PT THE LARP STUDIO •{" "}
         <Link href="/privacy" className="hover:underline">Privacy</Link> •{" "}
         <Link href="/terms" className="hover:underline">Terms</Link>
       </footer>

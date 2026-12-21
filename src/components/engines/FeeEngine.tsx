@@ -136,7 +136,7 @@ export function FeeEngine({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${config.slug}-ledgermint.csv`;
+    a.download = `${config.slug}-fiscgrid.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -149,7 +149,7 @@ export function FeeEngine({
     doc.text(config.name.toUpperCase(), 14, 22);
     doc.setFontSize(10);
     doc.setTextColor(100, 116, 139);
-    doc.text(`Generated via LedgerMint • ${new Date().toLocaleDateString("en-US")}`, 14, 30);
+    doc.text(`Generated via FiscGrid • ${new Date().toLocaleDateString("en-US")}`, 14, 30);
 
     let y = 46;
     const lines: [string, string][] = [
@@ -172,8 +172,8 @@ export function FeeEngine({
 
     doc.setFontSize(8);
     doc.setTextColor(148, 163, 184);
-    doc.text("Generated with LedgerMint Free — Upgrade to Pro for branded client PDFs", 14, 285);
-    doc.save(`${config.slug}-ledgermint.pdf`);
+    doc.text("Generated with FiscGrid Free — Upgrade to Pro for branded client PDFs", 14, 285);
+    doc.save(`${config.slug}-fiscgrid.pdf`);
   };
 
   const handleCopy = () => {

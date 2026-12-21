@@ -31,7 +31,7 @@ export const FEE_TOOLS: FeeToolConfig[] = [
     slug: "ebay-fee-calculator",
     platform: "ebay",
     name: "eBay Fee Calculator",
-    title: "eBay Fee Calculator (2026) — Final Value Fee & Net Profit | LedgerMint",
+    title: "eBay Fee Calculator (2026) — Final Value Fee & Net Profit | FiscGrid",
     metaDescription:
       "Calculate exact 2026 eBay final value fees (13.6% + $0.40), promoted listing ad fees, net profit, ROI, and break-even price in seconds.",
     h1: "eBay Fee & Profit Calculator",
@@ -70,7 +70,7 @@ export const FEE_TOOLS: FeeToolConfig[] = [
     slug: "ebay-profit-calculator",
     platform: "ebay",
     name: "eBay Profit Calculator",
-    title: "eBay Profit & ROI Calculator (2026) — Break-Even & Margin | LedgerMint",
+    title: "eBay Profit & ROI Calculator (2026) — Break-Even & Margin | FiscGrid",
     metaDescription:
       "Free eBay profit calculator for resellers. Compute net profit, profit margin %, ROI, and minimum break-even price after all eBay fees.",
     h1: "eBay Profit & Margin Calculator",
@@ -103,7 +103,7 @@ export const FEE_TOOLS: FeeToolConfig[] = [
     slug: "amazon-fba-fee-calculator",
     platform: "fba",
     name: "Amazon FBA Fee Calculator",
-    title: "Amazon FBA Fee & Profit Calculator (2026) — Margin & ROI | LedgerMint",
+    title: "Amazon FBA Fee & Profit Calculator (2026) — Margin & ROI | FiscGrid",
     metaDescription:
       "Calculate Amazon FBA referral fees (15%), FBA fulfillment pick & pack fees, landed cost, net profit, and ROI instantly.",
     h1: "Amazon FBA Fee & Profit Calculator",
@@ -137,7 +137,7 @@ export const FEE_TOOLS: FeeToolConfig[] = [
     slug: "stripe-fee-calculator",
     platform: "stripe",
     name: "Stripe Fee Calculator",
-    title: "Stripe Fee Calculator (2026) — Standard & Reverse Payout | LedgerMint",
+    title: "Stripe Fee Calculator (2026) — Standard & Reverse Payout | FiscGrid",
     metaDescription:
       "Free Stripe fee calculator (2.9% + $0.30). Calculate exact Stripe processing fees or reverse-calculate how much to invoice to receive your target net payout.",
     h1: "Stripe Fee & Reverse Payout Calculator",
@@ -163,7 +163,7 @@ export const FEE_TOOLS: FeeToolConfig[] = [
     faqs: [
       {
         q: "How do I calculate how much to charge on Stripe to receive an exact amount?",
-        a: "Use the formula: Charge = (Desired Net + $0.30) / (1 - 0.029). Simply switch on 'Reverse Mode' in LedgerMint above to compute it automatically.",
+        a: "Use the formula: Charge = (Desired Net + $0.30) / (1 - 0.029). Simply switch on 'Reverse Mode' in FiscGrid above to compute it automatically.",
       },
     ],
   },
@@ -171,7 +171,7 @@ export const FEE_TOOLS: FeeToolConfig[] = [
     slug: "square-fee-calculator",
     platform: "square",
     name: "Square Fee Calculator",
-    title: "Square Fee Calculator (2026) — POS, Online & Keyed-In | LedgerMint",
+    title: "Square Fee Calculator (2026) — POS, Online & Keyed-In | FiscGrid",
     metaDescription:
       "Calculate Square processing fees for in-person tap/chip (2.6% + $0.10), online (2.9% + $0.30), and keyed-in cards (3.5% + $0.15).",
     h1: "Square Processing Fee Calculator",
@@ -203,7 +203,7 @@ export const FEE_TOOLS: FeeToolConfig[] = [
     slug: "copart-fee-calculator",
     platform: "copart",
     name: "Copart Fee Calculator",
-    title: "Copart Auction Fee Calculator (2026) — Out-The-Door Cost | LedgerMint",
+    title: "Copart Auction Fee Calculator (2026) — Out-The-Door Cost | FiscGrid",
     metaDescription:
       "Estimate total Copart vehicle auction buyer fees, gate fee ($79), virtual bid fee, title fee, and towing cost before bidding.",
     h1: "Copart Auction Fee Calculator",

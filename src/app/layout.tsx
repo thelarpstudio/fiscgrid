@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ledgermint.vercel.app"),
-  title: "LedgerMint — Business, Seller & Contractor Estimator Hub",
+  metadataBase: new URL("https://fiscgrid.vercel.app"),
+  title: "FiscGrid — Business, Seller & Contractor Estimator Hub",
   description:
     "Free suite of 2026 marketplace fee calculators (eBay, Amazon FBA, Stripe, Square, Copart), profit margin tools, and contractor cost estimators.",
   alternates: { canonical: "/" },

@@ -25,7 +25,7 @@ export function ProModal({
 
         <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
           <Sparkles className="h-3.5 w-3.5" />
-          LedgerMint Pro
+          FiscGrid Pro
         </div>
 
         <h3 className="mt-3 text-xl font-bold text-slate-900">
@@ -33,7 +33,7 @@ export function ProModal({
         </h3>
         <p className="mt-1.5 text-sm text-slate-600">
           One Pro pass unlocks watermark-free PDFs, CSV exports, and saved
-          presets across every LedgerMint Fee, Margin, Pricing & Cost tool.
+          presets across every FiscGrid Fee, Margin, Pricing & Cost tool.
         </p>
 
         <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
@@ -89,7 +89,7 @@ export function ProModal({
 
         <div className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          1 Pro account covers all LedgerMint pillars
+          1 Pro account covers all FiscGrid pillars
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { FEE_TOOLS } from "@/data/feeTools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://ledgermint.vercel.app";
+  const baseUrl = "https://fiscgrid.vercel.app";
   const staticRoutes = ["", "/privacy", "/terms"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

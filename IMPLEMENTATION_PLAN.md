@@ -1,7 +1,7 @@
-# 💎 LEDGERMINT (`c:\Startups Web\LedgerMint`) — COMPOUND MASTER IMPLEMENTATION PLAN
+# 💎 LEDGERMINT (`c:\Startups Web\FiscGrid`) — COMPOUND MASTER IMPLEMENTATION PLAN
 
 > **NicheShip Studio `#002`** *(Divisi Web — PT THE LARP STUDIO)*  
-> **Brand Payung:** **LedgerMint** (`ledgermint.app` / `ledgermint.vercel.app`) — *Business, Seller & Contractor Estimator Hub*  
+> **Brand Payung:** **FiscGrid** (`fiscgrid.app` / `fiscgrid.vercel.app`) — *Business, Seller & Contractor Estimator Hub*  
 > **Arsitektur:** 1 Repo Next.js (`>= 15.5.31`) | URL `/prefix` (Subfolder, BUKAN Subdomain) | Route Groups per Pilar | **Batch Implementation (1 Pilar = 1 Siklus Fokus Penuh)**
 
 ---

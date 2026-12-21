@@ -14,7 +14,7 @@ export function FeeClientPage({ tool }: { tool: FeeToolConfig }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: `LedgerMint ${tool.name}`,
+    name: `FiscGrid ${tool.name}`,
     applicationCategory: "FinanceApplication",
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -39,7 +39,7 @@ export function FeeClientPage({ tool }: { tool: FeeToolConfig }) {
                 <Store className="h-4 w-4" />
               </span>
               <span>
-                Ledger<span className="text-emerald-600">Mint</span>{" "}
+                Fisc<span className="text-emerald-600">Mint</span>{" "}
                 <span className="text-xs font-medium text-slate-400">
                   / Seller Fees
                 </span>
@@ -138,7 +138,7 @@ export function FeeClientPage({ tool }: { tool: FeeToolConfig }) {
       </main>
 
       <footer className="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} LedgerMint — PT THE LARP STUDIO •{" "}
+        © {new Date().getFullYear()} FiscGrid — PT THE LARP STUDIO •{" "}
         <Link href="/privacy" className="hover:underline">Privacy</Link> •{" "}
         <Link href="/terms" className="hover:underline">Terms</Link>
       </footer>
