@@ -1,0 +1,177 @@
+"use client";
+
+import { useState, useMemo } from "react";
+import Link from "next/link";
+import {
+  Search,
+  ArrowRight,
+  Store,
+  Percent,
+  Hammer,
+  TrendingUp,
+  Truck,
+  Sparkles,
+  Calculator,
+} from "lucide-react";
+import { FEE_TOOLS } from "@/data/feeTools";
+import { ProModal } from "@/components/ProModal";
+import { trackEvent } from "@/lib/analytics";
+
+export default function HubPage() {
+  const [query, setQuery] = useState("");
+  const [proOpen, setProOpen] = useState(false);
+
+  const filteredFeeTools = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return FEE_TOOLS;
+    return FEE_TOOLS.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) ||
+        t.subtitle.toLowerCase().includes(q)
+    );
+  }, [query]);
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-emerald-400 shadow-sm">
+              <Calculator className="h-5 w-5" />
+            </div>
+            <span className="text-lg font-bold tracking-tight text-slate-900">
+              Ledger<span className="text-emerald-600">Mint</span>
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+            <Link href="/fee/ebay-fee-calculator" className="hover:text-emerald-600">
+              Seller Fees
+            </Link>
+            <span className="text-slate-300 cursor-not-allowed" title="Batch 2">
+              Margin & Markup
+            </span>
+            <span className="text-slate-300 cursor-not-allowed" title="Batch 3">
+              Maker Pricing
+            </span>
+            <span className="text-slate-300 cursor-not-allowed" title="Batch 4">
+              Project Cost
+            </span>
+          </nav>
+
+          <button
+            onClick={() => {
+              trackEvent("open_pro_modal", { source: "hub_navbar" });
+              setProOpen(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 cursor-pointer"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+            LedgerMint Pro
+          </button>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              2026 Business, Seller & Contractor Suite
+            </span>
+            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+              Every Fee, Margin & Project Cost Calculator in One Place.
+            </h1>
+            <p className="mt-3 text-base text-slate-600">
+              Stop guessing profits or using ad-cluttered 2000s calculators.
+              Calculate exact marketplace fees, reverse payouts, margins, and
+              export client-ready PDF/CSV reports instantly.
+            </p>
+
+            <div className="relative mt-6 max-w-xl">
+              <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search calculators (e.g. eBay, FBA, Stripe, Square, Copart)..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm shadow-sm focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Pillar 1: Live Now */}
+        <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+          <div className="flex items-center gap-2">
+            <Store className="h-5 w-5 text-emerald-600" />
+            <h2 className="text-xl font-bold text-slate-900">
+              Pillar 1: Marketplace & Payment Fee Calculators
+            </h2>
+            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+              LIVE
+            </span>
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredFeeTools.map((tool) => (
+              <Link
+                key={tool.slug}
+                href={`/fee/${tool.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-emerald-500 hover:shadow-md"
+              >
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                    {tool.badge}
+                  </span>
+                  <h3 className="mt-1.5 text-base font-bold text-slate-900 group-hover:text-emerald-700">
+                    {tool.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {tool.subtitle}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-emerald-600">
+                  Open Calculator
+                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Upcoming Pillars Roadmap */}
+        <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+            Expanding Pillars (Next Batches)
+          </h2>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: Percent, title: "Margin & Markup", desc: "Markup, Gross Margin, Shopify Margin & CPM" },
+              { icon: TrendingUp, title: "Maker Pricing", desc: "3D Print, Vehicle Wrap, Cake & Food Cost" },
+              { icon: Hammer, title: "Contractor Cost", desc: "Concrete, Fence, Tile, Moving, Roof & Bath" },
+              { icon: Truck, title: "Auto & DMV Fees", desc: "Trip Gas Cost & State DMV Registration" },
+            ].map((p) => (
+              <div
+                key={p.title}
+                className="rounded-2xl border border-dashed border-slate-200 bg-white/60 p-4 opacity-80"
+              >
+                <p.icon className="h-5 w-5 text-slate-400" />
+                <div className="mt-2 text-sm font-bold text-slate-800">{p.title}</div>
+                <p className="mt-1 text-xs text-slate-500">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+        © {new Date().getFullYear()} LedgerMint — Operated by PT THE LARP STUDIO •{" "}
+        <Link href="/privacy" className="hover:underline">Privacy</Link> •{" "}
+        <Link href="/terms" className="hover:underline">Terms</Link>
+      </footer>
+
+      <ProModal open={proOpen} onClose={() => setProOpen(false)} />
+    </div>
+  );
+}
