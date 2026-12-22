@@ -19,6 +19,17 @@ export async function generateMetadata({
     title: tool.title,
     description: tool.metaDescription,
     alternates: { canonical: `/fee/${tool.slug}` },
+    openGraph: {
+      title: tool.title,
+      description: tool.metaDescription,
+      url: `/fee/${tool.slug}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: tool.title,
+      description: tool.metaDescription,
+    },
   };
 }
 

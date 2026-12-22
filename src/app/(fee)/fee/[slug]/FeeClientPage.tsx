@@ -143,6 +143,20 @@ export function FeeClientPage({ tool }: { tool: FeeToolConfig }) {
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               ))}
+              <Link
+                href="/margin/markup-calculator"
+                className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50/60 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:border-indigo-500"
+              >
+                Markup Calculator
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+              <Link
+                href="/margin/shopify-margin-calculator"
+                className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50/60 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:border-indigo-500"
+              >
+                Shopify Margin Calculator
+                <ArrowRight className="h-3 w-3" />
+              </Link>
             </div>
           </div>
         </section>
