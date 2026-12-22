@@ -1,0 +1,62 @@
+All keywords:
+5
+Total Volume:
+15,900
+Average KD:
+8%
+Keyword
+Intent
+Volume
+KD %
+CPC (USD)
+SF
+Updated
+Selected:0
+
+aws pricing calculator​
+
+n/a
+9.9K
+10
+3.72
+1 month
+
+
+google cloud pricing calculator​
+
+T
+N
+2.4K
+13
+7.51
+3 weeks
+
+
+gcp pricing calculator​
+
+N
+1.3K
+4
+9.19
+4 weeks
+
+
+vehicle wrap pricing calculator​
+
+I
+1.3K
+1
+1.78
+4 weeks
+
+
+cake pricing calculator​
+
+I
+T
+1.0K
+14
+1.65
+3 weeks
+
+Page:
