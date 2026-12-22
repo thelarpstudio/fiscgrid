@@ -10,6 +10,19 @@ export const metadata: Metadata = {
   description:
     "Free suite of 2026 marketplace fee calculators (eBay, Amazon FBA, Stripe, Square, Copart), profit margin tools, and contractor cost estimators.",
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "FiscGrid",
+    title: "FiscGrid — Business, Seller & Contractor Estimator Hub",
+    description:
+      "Calculate exact marketplace fees, reverse payouts, profit margins, CPM & break-even ROAS with instant PDF/CSV reports.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FiscGrid — Business, Seller & Contractor Estimator Hub",
+    description:
+      "Calculate exact marketplace fees, reverse payouts, profit margins, CPM & break-even ROAS with instant PDF/CSV reports.",
+  },
 };
 
 export default function RootLayout({

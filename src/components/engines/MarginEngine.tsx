@@ -289,10 +289,18 @@ export function MarginEngine({
       });
     }
 
+    doc.setFontSize(8);
+    doc.setTextColor(148, 163, 184);
+    doc.text(
+      "Generated with FiscGrid Free — Upgrade to Pro for branded client PDFs",
+      14,
+      285
+    );
     doc.save(`${config.slug}-fiscgrid.pdf`);
   };
 
   const handleCopy = () => {
+    trackEvent("copy_summary", { tool: config.slug });
     const text = isCpm
       ? `${config.name}: Spend $${cpmResult.spend.toFixed(2)} | ${Math.round(cpmResult.imps).toLocaleString("en-US")} Imps | CPM $${cpmResult.cpm.toFixed(2)} | ROAS ${cpmResult.roas.toFixed(2)}x (Break-even ${cpmResult.breakEvenRoas.toFixed(2)}x)`
       : `${config.name}: Cost $${cost.toFixed(2)} → Price $${marginResult.sellingPrice.toFixed(2)} | Margin ${marginResult.grossMargin.toFixed(2)}% | Markup ${marginResult.markupPct.toFixed(2)}% | Net Profit $${marginResult.netProfit.toFixed(2)}`;
@@ -312,12 +320,17 @@ export function MarginEngine({
           </label>
           <div className="mt-2 flex flex-wrap gap-2">
             {config.presets.map((p) => {
+              const usesMarginPreset =
+                config.mode === "margin" || config.mode === "shopify";
               const active = isCpm
                 ? adSpend === p.cost && impressions === p.primaryValue
                 : cost === p.cost &&
-                  (config.mode === "margin"
-                    ? marginInput === p.primaryValue
-                    : markupInput === p.primaryValue);
+                  (usesMarginPreset
+                    ? solveDirection === "from_margin" &&
+                      marginInput === p.primaryValue
+                    : solveDirection === "from_markup" &&
+                      markupInput === p.primaryValue) &&
+                  (p.feePercent === undefined || feePercent === p.feePercent);
               return (
                 <button
                   key={p.label}
@@ -326,9 +339,14 @@ export function MarginEngine({
                       setCpmSolveMode("find_cpm");
                       setAdSpend(p.cost);
                       setImpressions(p.primaryValue);
+                      if (p.primaryValue > 0) {
+                        setTargetCpm(
+                          Number(((p.cost / p.primaryValue) * 1000).toFixed(2))
+                        );
+                      }
                     } else {
                       setCost(p.cost);
-                      if (config.mode === "margin") {
+                      if (usesMarginPreset) {
                         setSolveDirection("from_margin");
                         setMarginInput(p.primaryValue);
                       } else {
@@ -502,7 +520,22 @@ export function MarginEngine({
               ).map((m) => (
                 <button
                   key={m.id}
-                  onClick={() => setSolveDirection(m.id)}
+                  onClick={() => {
+                    if (m.id === "from_markup") {
+                      setMarkupInput(
+                        Number(marginResult.markupPct.toFixed(2))
+                      );
+                    } else if (m.id === "from_margin") {
+                      setMarginInput(
+                        Number(marginResult.grossMargin.toFixed(2))
+                      );
+                    } else {
+                      setPriceInput(
+                        Number(marginResult.sellingPrice.toFixed(2))
+                      );
+                    }
+                    setSolveDirection(m.id);
+                  }}
                   className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     solveDirection === m.id
                       ? "bg-indigo-600 text-white shadow-sm"

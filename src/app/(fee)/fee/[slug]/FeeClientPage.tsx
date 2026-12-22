@@ -11,14 +11,25 @@ import { trackEvent } from "@/lib/analytics";
 export function FeeClientPage({ tool }: { tool: FeeToolConfig }) {
   const [proOpen, setProOpen] = useState(false);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: `FiscGrid ${tool.name}`,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: `FiscGrid ${tool.name}`,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: tool.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -39,7 +50,7 @@ export function FeeClientPage({ tool }: { tool: FeeToolConfig }) {
                 <Store className="h-4 w-4" />
               </span>
               <span>
-                Fisc<span className="text-emerald-600">Mint</span>{" "}
+                Fisc<span className="text-emerald-600">Grid</span>{" "}
                 <span className="text-xs font-medium text-slate-400">
                   / Seller Fees
                 </span>

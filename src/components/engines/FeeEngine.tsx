@@ -28,6 +28,7 @@ export function FeeEngine({
   const [shippingCost, setShippingCost] = useState(config.defaultShippingCost);
   const [feePercent, setFeePercent] = useState(config.presets[0].feePercent);
   const [fixedFee, setFixedFee] = useState(config.presets[0].fixedFee);
+  const [selectedPresetIdx, setSelectedPresetIdx] = useState(0);
   const [adPercent, setAdPercent] = useState(0);
   const [reverseMode, setReverseMode] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -38,8 +39,12 @@ export function FeeEngine({
     if (config.supportsReverseMode && reverseMode) {
       const targetNet = Math.max(0, salePrice);
       const chargeAmount =
-        rate < 1 ? (targetNet + fixedFee) / (1 - rate) : targetNet + fixedFee;
-      const totalFees = chargeAmount - targetNet;
+        targetNet <= 0
+          ? 0
+          : rate < 1
+          ? (targetNet + fixedFee) / (1 - rate)
+          : targetNet + fixedFee;
+      const totalFees = Math.max(0, chargeAmount - targetNet);
       return {
         grossRevenue: chargeAmount,
         platformFee: totalFees,
@@ -118,19 +123,38 @@ export function FeeEngine({
 
   const handleExportCSV = () => {
     trackEvent("export_csv", { tool: config.slug });
-    const rows = [
-      ["Metric", "Value"],
-      ["Tool", config.name],
-      ["Base Amount / Sale Price", `$${salePrice.toFixed(2)}`],
-      ["Platform Fees", `$${result.totalFees.toFixed(2)}`],
-      ["Item + Shipping Cost", `$${(itemCost + shippingCost).toFixed(2)}`],
-      [
-        isCopart ? "Total Out-The-Door Cost" : "Net Profit",
-        `$${result.netProfit.toFixed(2)}`,
-      ],
-      ["Profit Margin", `${result.marginPct.toFixed(2)}%`],
-      ["Break-Even Sale Price", `$${result.breakEvenPrice.toFixed(2)}`],
-    ];
+    const rows: string[][] = reverseMode
+      ? [
+          ["Metric", "Value"],
+          ["Tool", config.name],
+          ["Mode", "Reverse Mode (Pass Fee to Client)"],
+          ["Desired Net Payout", `$${result.netProfit.toFixed(2)}`],
+          ["Amount to Charge Client", `$${result.grossRevenue.toFixed(2)}`],
+          ["Platform & Processing Fees", `$${result.totalFees.toFixed(2)}`],
+          ["Effective Fee Rate", `${result.effectiveFeePct.toFixed(2)}%`],
+        ]
+      : isCopart
+      ? [
+          ["Metric", "Value"],
+          ["Tool", config.name],
+          ["Winning Bid Amount", `$${salePrice.toFixed(2)}`],
+          ["Auction & Gate Fees", `$${result.totalFees.toFixed(2)}`],
+          ["Towing / Transport Cost", `$${shippingCost.toFixed(2)}`],
+          ["Total Out-The-Door Cost", `$${result.netProfit.toFixed(2)}`],
+          ["Effective Fee Rate", `${result.effectiveFeePct.toFixed(2)}%`],
+        ]
+      : [
+          ["Metric", "Value"],
+          ["Tool", config.name],
+          ["Sale Price", `$${salePrice.toFixed(2)}`],
+          ["Gross Revenue", `$${result.grossRevenue.toFixed(2)}`],
+          ["Platform Fees", `$${result.totalFees.toFixed(2)}`],
+          ["Item + Shipping Cost", `$${(itemCost + shippingCost).toFixed(2)}`],
+          ["Net Profit", `$${result.netProfit.toFixed(2)}`],
+          ["Profit Margin", `${result.marginPct.toFixed(2)}%`],
+          ["ROI", `${result.roiPct.toFixed(2)}%`],
+          ["Break-Even Sale Price", `$${result.breakEvenPrice.toFixed(2)}`],
+        ];
     const csv = rows.map((r) => r.join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -194,8 +218,11 @@ export function FeeEngine({
             Fee Tier / Category Preset
           </label>
           <select
+            value={selectedPresetIdx}
             onChange={(e) => {
-              const p = config.presets[Number(e.target.value)];
+              const idx = Number(e.target.value);
+              setSelectedPresetIdx(idx);
+              const p = config.presets[idx];
               if (p) {
                 setFeePercent(p.feePercent);
                 setFixedFee(p.fixedFee);
@@ -231,7 +258,9 @@ export function FeeEngine({
             setShippingCost(config.defaultShippingCost);
             setFeePercent(config.presets[0].feePercent);
             setFixedFee(config.presets[0].fixedFee);
+            setSelectedPresetIdx(0);
             setAdPercent(0);
+            setReverseMode(false);
           }}
           className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-slate-700 cursor-pointer"
         >
