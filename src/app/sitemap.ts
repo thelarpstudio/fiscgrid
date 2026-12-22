@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FEE_TOOLS } from "@/data/feeTools";
+import { MARGIN_TOOLS } from "@/data/marginTools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://fiscgrid.vercel.app";
@@ -17,5 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...feeRoutes];
+  const marginRoutes = MARGIN_TOOLS.map((t) => ({
+    url: `${baseUrl}/margin/${t.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...feeRoutes, ...marginRoutes];
 }

@@ -1,6 +1,7 @@
 declare module "lucide-react" {
   import { ComponentType, SVGProps } from "react";
   const Icon: ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;
+  export const ArrowLeftRight: typeof Icon;
   export const ArrowRight: typeof Icon;
   export const Calculator: typeof Icon;
   export const Check: typeof Icon;
