@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { FEE_TOOLS } from "@/data/feeTools";
 import { MARGIN_TOOLS } from "@/data/marginTools";
+import { PRICING_TOOLS } from "@/data/pricingTools";
 import { ProModal } from "@/components/ProModal";
 import { trackEvent } from "@/lib/analytics";
 
@@ -42,6 +43,16 @@ export default function HubPage() {
     );
   }, [query]);
 
+  const filteredPricingTools = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return PRICING_TOOLS;
+    return PRICING_TOOLS.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) ||
+        t.subtitle.toLowerCase().includes(q)
+    );
+  }, [query]);
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
@@ -62,9 +73,9 @@ export default function HubPage() {
             <Link href="/margin/markup-calculator" className="hover:text-indigo-600">
               Margin &amp; Markup
             </Link>
-            <span className="text-slate-300 cursor-not-allowed" title="Batch 3">
+            <Link href="/pricing/3d-print-cost-calculator" className="hover:text-violet-600">
               Maker Pricing
-            </span>
+            </Link>
             <span className="text-slate-300 cursor-not-allowed" title="Batch 4">
               Project Cost
             </span>
@@ -103,7 +114,7 @@ export default function HubPage() {
               <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search calculators (e.g. eBay, FBA, Stripe, Markup, Margin, Shopify, CPM)..."
+                placeholder="Search calculators (e.g. eBay, Stripe, Markup, CPM, 3D Print, Food Cost, Wrap, Cake)..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm shadow-sm focus:border-emerald-500 focus:outline-none"
@@ -113,7 +124,9 @@ export default function HubPage() {
         </section>
 
         {/* Empty Search State */}
-        {filteredFeeTools.length === 0 && filteredMarginTools.length === 0 && (
+        {filteredFeeTools.length === 0 &&
+          filteredMarginTools.length === 0 &&
+          filteredPricingTools.length === 0 && (
           <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
             <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center">
               <p className="text-sm font-semibold text-slate-700">
@@ -211,14 +224,54 @@ export default function HubPage() {
           </section>
         )}
 
+        {/* Pillar 3: Live Now */}
+        {filteredPricingTools.length > 0 && (
+          <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-violet-600" />
+              <h2 className="text-xl font-bold text-slate-900">
+                Pillar 3: Custom Product &amp; Maker Pricing
+              </h2>
+              <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-bold text-violet-800">
+                LIVE
+              </span>
+            </div>
+
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredPricingTools.map((tool) => (
+                <Link
+                  key={tool.slug}
+                  href={`/pricing/${tool.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-violet-500 hover:shadow-md"
+                >
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-violet-700">
+                      {tool.badge}
+                    </span>
+                    <h3 className="mt-1.5 text-base font-bold text-slate-900 group-hover:text-violet-700">
+                      {tool.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      {tool.subtitle}
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-violet-600">
+                    Open Calculator
+                    <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Upcoming Pillars Roadmap */}
         <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
           <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
             Expanding Pillars (Next Batches)
           </h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
             {[
-              { icon: TrendingUp, title: "Maker Pricing", desc: "3D Print, Vehicle Wrap, Cake & Food Cost" },
               { icon: Hammer, title: "Contractor Cost", desc: "Concrete, Fence, Tile, Moving, Roof & Bath" },
               { icon: Truck, title: "Auto & DMV Fees", desc: "Trip Gas Cost & State DMV Registration" },
             ].map((p) => (
