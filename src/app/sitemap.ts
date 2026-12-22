@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { FEE_TOOLS } from "@/data/feeTools";
 import { MARGIN_TOOLS } from "@/data/marginTools";
 import { PRICING_TOOLS } from "@/data/pricingTools";
+import { COST_TOOLS } from "@/data/costTools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://fiscgrid.vercel.app";
@@ -33,5 +34,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...feeRoutes, ...marginRoutes, ...pricingRoutes];
+  const costRoutes = COST_TOOLS.map((t) => ({
+    url: `${baseUrl}/cost/${t.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...feeRoutes,
+    ...marginRoutes,
+    ...pricingRoutes,
+    ...costRoutes,
+  ];
 }
