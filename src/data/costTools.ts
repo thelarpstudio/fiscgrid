@@ -2,10 +2,13 @@ export type CostCalcType =
   | "area_sqft"
   | "concrete_slab"
   | "linear_fence"
+  | "linear_gutter"
   | "fence_post_depth"
   | "painting"
   | "windows"
-  | "moving";
+  | "moving"
+  | "solar"
+  | "deck_stairs";
 
 export interface CostTier {
   label: string;
@@ -504,6 +507,355 @@ export const COST_TOOLS: CostToolConfig[] = [
       {
         q: "How much does it cost to refinish hardwood floors per square foot?",
         a: "Full sanding and polyurethane refinishing typically costs $4–$6.50 per square foot, while a quick screen-and-recoat runs $2.50–$3.50/sq ft.",
+      },
+    ],
+  },
+  {
+    slug: "roof-replacement-cost-calculator",
+    calcType: "area_sqft",
+    name: "Roof Replacement Cost Calculator",
+    title: "Roof Replacement Cost Calculator (2026) — Shingles, Squares & Labor | FiscGrid",
+    metaDescription:
+      "Calculate roof replacement cost by square footage, roofing squares (100 sq ft), shingle tier (3-tab, architectural, flat/TPO), tear-off, and labor.",
+    h1: "Roof Replacement Cost Estimator",
+    subtitle:
+      "Estimate roofing squares, shingle or flat-roof material cost, old roof tear-off, and pro installation labor in seconds.",
+    badge: "Roofing Squares & Tear-Off",
+    primaryDimLabel: "Roof Footprint Length (Ft)",
+    secondaryDimLabel: "Roof Footprint Width (Ft)",
+    defaultPrimaryDim: 50,
+    defaultSecondaryDim: 36,
+    defaultExtraParam: 0,
+    defaultWastePct: 12,
+    defaultPrepCost: 1250,
+    unitCoverage: 100,
+    unitCoverageLabel: "Roofing Squares (100 sq ft/sq)",
+    tiers: [
+      { label: "3-Tab Asphalt Shingles", materialRate: 1.65, laborRate: 2.75 },
+      { label: "Architectural / Dimensional Shingles", materialRate: 2.35, laborRate: 3.4 },
+      { label: "Flat / TPO Membrane or Impact Shingle", materialRate: 3.6, laborRate: 4.4 },
+    ],
+    highlights: [
+      "Converts roof dimensions into 100-sq-ft Roofing Squares with a 12% hip/valley/ridge waste factor.",
+      "Includes tear-off, underlayment, flashing, and disposal prep.",
+    ],
+    faqs: [
+      {
+        q: "What is the average roof replacement cost in 2026?",
+        a: "An average 1,800 sq ft architectural asphalt shingle roof typically costs $9,500–$14,500 installed including tear-off and underlayment.",
+      },
+    ],
+  },
+  {
+    slug: "gutter-installation-cost-calculator",
+    calcType: "linear_gutter",
+    name: "Gutter Installation Cost Calculator",
+    title: "Gutter Installation Cost Calculator (2026) — Seamless & Guards | FiscGrid",
+    metaDescription:
+      "Calculate seamless aluminum, heavy-gauge, or copper gutter installation cost by linear feet, downspouts, and labor.",
+    h1: "Gutter Installation Cost Calculator",
+    subtitle:
+      "Estimate seamless gutter runs, downspouts, elbows, and professional installation cost by linear footage.",
+    badge: "Linear Ft & Downspouts",
+    primaryDimLabel: "Total Gutter Length (Linear Ft)",
+    secondaryDimLabel: "Number of Downspouts",
+    defaultPrimaryDim: 160,
+    defaultSecondaryDim: 4,
+    defaultExtraParam: 0,
+    defaultWastePct: 5,
+    defaultPrepCost: 150,
+    tiers: [
+      { label: "5\" Standard Aluminum Seamless", materialRate: 4.5, laborRate: 5.5 },
+      { label: "6\" Heavy-Gauge Aluminum + Miters", materialRate: 6.5, laborRate: 7.0 },
+      { label: "Half-Round Copper / Zinc Premium", materialRate: 22.0, laborRate: 12.0 },
+    ],
+    highlights: [
+      "Calculates exact linear footage, downspout runs, and optional old-gutter removal.",
+      "Export a clean 1-Click Gutter Proposal PDF for homeowners or crews.",
+    ],
+    faqs: [
+      {
+        q: "How much does seamless gutter installation cost per linear foot?",
+        a: "Standard 5-inch seamless aluminum gutters typically run $9–$13/linear ft installed, while 6-inch heavy-gauge gutters average $12–$17/linear ft.",
+      },
+    ],
+  },
+  {
+    slug: "solar-cost-calculator",
+    calcType: "solar",
+    name: "Solar Cost Calculator",
+    title: "Solar Panel Cost Calculator (2026) — kW System & 30% Tax Credit | FiscGrid",
+    metaDescription:
+      "Estimate residential solar panel installation cost by kW system size, panel tier, and 30% Federal Solar Investment Tax Credit (ITC).",
+    h1: "Solar System Cost & Tax Credit Calculator",
+    subtitle:
+      "Estimate total solar installation cost by system size (kW), panel tier, and see your net cost after the 30% Federal Solar Tax Credit.",
+    badge: "Includes 30% Federal ITC",
+    primaryDimLabel: "System Size (kW)",
+    secondaryDimLabel: "Number of Solar Panels",
+    defaultPrimaryDim: 8,
+    defaultSecondaryDim: 20,
+    defaultExtraParam: 0,
+    defaultWastePct: 0,
+    defaultPrepCost: 850,
+    tiers: [
+      { label: "Standard String Inverter ($2.55/W)", materialRate: 1.45, laborRate: 1.1 },
+      { label: "Tier-1 Panels + Microinverters ($2.95/W)", materialRate: 1.75, laborRate: 1.2 },
+      { label: "Premium High-Efficiency + Battery Ready ($3.45/W)", materialRate: 2.1, laborRate: 1.35 },
+    ],
+    highlights: [
+      "Models $/watt equipment vs. installation labor and automatically calculates the 30% Federal ITC credit.",
+      "Includes permitting, interconnection, and electrical panel prep allowance.",
+    ],
+    faqs: [
+      {
+        q: "How much does an 8 kW solar system cost in 2026?",
+        a: "An 8 kW residential solar system averages $22,000–$26,000 gross, or roughly $15,400–$18,200 net after the 30% Federal Solar Tax Credit.",
+      },
+    ],
+  },
+  {
+    slug: "kitchen-remodel-cost-calculator",
+    calcType: "area_sqft",
+    name: "Kitchen Remodel Cost Calculator",
+    title: "Kitchen Remodel Cost Calculator (2026) — Cabinets, Counters & Labor | FiscGrid",
+    metaDescription:
+      "Estimate kitchen remodel cost by square footage and finish level (cabinet refacing, mid-range remodel, or custom chef's kitchen).",
+    h1: "Kitchen Remodel Cost Estimator",
+    subtitle:
+      "Budget your kitchen renovation across cosmetic refresh, mid-range pull-and-replace, and custom cabinetry tiers.",
+    badge: "Renovation Budget Suite",
+    primaryDimLabel: "Kitchen Length (Ft)",
+    secondaryDimLabel: "Kitchen Width (Ft)",
+    defaultPrimaryDim: 16,
+    defaultSecondaryDim: 12,
+    defaultExtraParam: 0,
+    defaultWastePct: 10,
+    defaultPrepCost: 2200,
+    tiers: [
+      { label: "Cosmetic Refresh (Paint, Hardware, Quartz)", materialRate: 55, laborRate: 45 },
+      { label: "Mid-Range Semi-Custom Cabinets & Appliances", materialRate: 115, laborRate: 95 },
+      { label: "Full Custom Gut + Island + Pro Appliances", materialRate: 210, laborRate: 165 },
+    ],
+    highlights: [
+      "Separates cabinetry, countertop, and appliance material allowances from licensed electrical/plumbing labor.",
+      "Includes 10% contingency reserve for unexpected framing or plumbing updates.",
+    ],
+    faqs: [
+      {
+        q: "How much does a mid-range kitchen remodel cost per square foot?",
+        a: "A mid-range kitchen remodel typically runs $180–$250 per square foot ($32,000–$48,000 for a 12×16 kitchen).",
+      },
+    ],
+  },
+  {
+    slug: "home-addition-cost-calculator",
+    calcType: "area_sqft",
+    name: "Home Addition Cost Calculator",
+    title: "Home Addition Cost Calculator (2026) — Per Sq Ft & Build Tier | FiscGrid",
+    metaDescription:
+      "Calculate home addition, sunroom, primary suite, or ADU construction cost by square footage, foundation, and finish tier.",
+    h1: "Home Addition & ADU Cost Calculator",
+    subtitle:
+      "Estimate new square footage construction costs for bump-outs, primary suites, sunrooms, and second-story additions.",
+    badge: "New Construction & ADU",
+    primaryDimLabel: "Addition Length (Ft)",
+    secondaryDimLabel: "Addition Width (Ft)",
+    defaultPrimaryDim: 20,
+    defaultSecondaryDim: 16,
+    defaultExtraParam: 0,
+    defaultWastePct: 10,
+    defaultPrepCost: 4500,
+    tiers: [
+      { label: "Unplumbed Room / Sunroom Addition", materialRate: 75, laborRate: 95 },
+      { label: "Standard Bedroom / Living Suite", materialRate: 115, laborRate: 145 },
+      { label: "Plumbed Primary Suite / ADU / 2nd Story", materialRate: 165, laborRate: 205 },
+    ],
+    highlights: [
+      "Accounts for framing, roofing tie-in, insulation, drywall, and architectural/permit prep.",
+      "Exports a clean Client Feasibility Budget PDF in one click.",
+    ],
+    faqs: [
+      {
+        q: "How much does a home addition cost per square foot in 2026?",
+        a: "Most ground-floor home additions cost $175–$325 per square foot depending on foundation work, plumbing, and local permit requirements.",
+      },
+    ],
+  },
+  {
+    slug: "deck-material-calculator",
+    calcType: "area_sqft",
+    name: "Deck Material Calculator",
+    title: "Deck Material Calculator (2026) — Deck Boards, Joists & Cost | FiscGrid",
+    metaDescription:
+      "Calculate deck square footage, 16-ft deck boards needed, pressure-treated vs. cedar vs. composite material cost, and labor.",
+    h1: "Deck Material & Cost Calculator",
+    subtitle:
+      "Calculate total deck area, number of 16-ft deck boards needed, framing/footing prep, and installed cost.",
+    badge: "Deck Boards & Framing",
+    primaryDimLabel: "Deck Length (Ft)",
+    secondaryDimLabel: "Deck Width (Ft)",
+    defaultPrimaryDim: 20,
+    defaultSecondaryDim: 12,
+    defaultExtraParam: 0,
+    defaultWastePct: 10,
+    defaultPrepCost: 650,
+    unitCoverage: 7.33,
+    unitCoverageLabel: "16-ft Deck Boards (5.5\" wide)",
+    tiers: [
+      { label: "Pressure-Treated Pine", materialRate: 11, laborRate: 15 },
+      { label: "Western Red Cedar", materialRate: 18, laborRate: 18 },
+      { label: "Capped Composite Decking", materialRate: 26, laborRate: 22 },
+    ],
+    highlights: [
+      "Converts deck area into exact 16-ft deck boards (5.5\" nominal width) including 10% end-cut waste.",
+      "Compare Pressure-Treated Pine, Cedar, and Composite decking side by side.",
+    ],
+    faqs: [
+      {
+        q: "How many deck boards do I need for a 12×20 deck?",
+        a: "A 240 sq ft deck with 10% waste (264 sq ft) requires about 36 sixteen-foot (5.5\" wide) deck boards.",
+      },
+    ],
+  },
+  {
+    slug: "trex-deck-cost-calculator",
+    calcType: "area_sqft",
+    name: "Trex Deck Cost Calculator",
+    title: "Trex Deck Cost Calculator (2026) — Enhance, Select & Transcend | FiscGrid",
+    metaDescription:
+      "Estimate Trex composite deck cost including boards, hidden fasteners, substructure framing, and pro deck-builder labor.",
+    h1: "Trex Composite Deck Cost Calculator",
+    subtitle:
+      "Compare Trex Enhance, Trex Select, and Trex Transcend composite decking costs with framing, hidden fasteners, and labor.",
+    badge: "Composite Deck Estimator",
+    primaryDimLabel: "Deck Length (Ft)",
+    secondaryDimLabel: "Deck Width (Ft)",
+    defaultPrimaryDim: 20,
+    defaultSecondaryDim: 14,
+    defaultExtraParam: 0,
+    defaultWastePct: 10,
+    defaultPrepCost: 850,
+    unitCoverage: 7.33,
+    unitCoverageLabel: "16-ft Trex Composite Boards",
+    tiers: [
+      { label: "Trex Enhance Basics", materialRate: 19, laborRate: 21 },
+      { label: "Trex Select", materialRate: 24, laborRate: 23 },
+      { label: "Trex Transcend Lineage", materialRate: 32, laborRate: 25 },
+    ],
+    highlights: [
+      "Pre-calibrated for Trex Enhance, Select, and Transcend per-sq-ft board + substructure pricing.",
+      "Uncheck labor for an instant DIY Trex material-only quote.",
+    ],
+    faqs: [
+      {
+        q: "How much does a Trex deck cost per square foot installed?",
+        a: "A professionally built Trex composite deck typically costs $40–$60 per square foot including treated framing, footings, and hidden fasteners.",
+      },
+    ],
+  },
+  {
+    slug: "deck-stair-calculator",
+    calcType: "deck_stairs",
+    name: "Deck Stair Calculator",
+    title: "Deck Stair Calculator (2026) — Risers, Stringers & Cost | FiscGrid",
+    metaDescription:
+      "Calculate deck stair risers, treads, stringers needed, total run, and stair building material + labor cost from total rise.",
+    h1: "Deck Stair Stringer & Cost Calculator",
+    subtitle:
+      "Enter your deck height (total rise in inches) and stair width to calculate exact risers, treads, stringers, and cost.",
+    badge: "Risers, Treads & Stringers",
+    primaryDimLabel: "Total Vertical Rise (Inches)",
+    secondaryDimLabel: "Stair Width (Ft)",
+    defaultPrimaryDim: 45,
+    defaultSecondaryDim: 4,
+    defaultExtraParam: 0,
+    defaultWastePct: 10,
+    defaultPrepCost: 85,
+    tiers: [
+      { label: "Pressure-Treated Wood Stairs", materialRate: 14, laborRate: 85 },
+      { label: "Cedar / Boxed Risers", materialRate: 22, laborRate: 110 },
+      { label: "Composite Treads + Treated Stringers", materialRate: 34, laborRate: 135 },
+    ],
+    highlights: [
+      "Targets IRC code-compliant ~7.5-inch step rise and spaces stringers every 16 inches on center.",
+      "Outputs exact riser count, tread count, stringer count, and total horizontal run.",
+    ],
+    faqs: [
+      {
+        q: "How many stair stringers do I need for a 4-foot wide deck stair?",
+        a: "At standard 16-inch on-center spacing, a 4-foot (48-inch) wide staircase requires 4 stringers (or 5 stringers for 12-inch composite spacing).",
+      },
+    ],
+  },
+  {
+    slug: "concrete-pad-cost-calculator",
+    calcType: "concrete_slab",
+    name: "Concrete Pad Cost Calculator",
+    title: "Concrete Pad Cost Calculator (2026) — Shed, Hot Tub & AC Pad | FiscGrid",
+    metaDescription:
+      "Calculate concrete cubic yards, 80-lb bags, and total pour cost for a shed pad, hot tub pad, RV pad, or AC condenser pad.",
+    h1: "Concrete Pad Cost & Yardage Calculator",
+    subtitle:
+      "Size your shed, hot tub, generator, or patio concrete pad—get exact cubic yards, 80-lb bags, and installed pour cost.",
+    badge: "Shed, Hot Tub & RV Pads",
+    primaryDimLabel: "Pad Length (Ft)",
+    secondaryDimLabel: "Pad Width (Ft)",
+    extraParamLabel: "Pad Thickness (Inches)",
+    defaultPrimaryDim: 12,
+    defaultSecondaryDim: 10,
+    defaultExtraParam: 4,
+    defaultWastePct: 10,
+    defaultPrepCost: 275,
+    tiers: [
+      { label: "Standard 4\" Shed / Patio Pad", materialRate: 165, laborRate: 5.5 },
+      { label: "5\" Reinforced Hot Tub Pad", materialRate: 185, laborRate: 6.5 },
+      { label: "6\" Heavy-Duty RV / Equipment Pad", materialRate: 205, laborRate: 7.5 },
+    ],
+    highlights: [
+      "Computes exact cubic yards and 80-lb concrete bags for compact pads where minimum-load fees may apply.",
+      "Includes gravel base, rebar/wire mesh, and finishing labor.",
+    ],
+    faqs: [
+      {
+        q: "How thick should a concrete pad be for a hot tub or shed?",
+        a: "A 4-inch slab is standard for sheds and patios, while hot tubs and heavy equipment typically require a 5–6 inch reinforced concrete pad.",
+      },
+    ],
+  },
+  {
+    slug: "mobile-home-roof-replacement-cost-calculator",
+    calcType: "area_sqft",
+    name: "Mobile Home Roof Replacement Cost Calculator",
+    title: "Mobile Home Roof Replacement Cost Calculator (2026) — Single & Double Wide | FiscGrid",
+    metaDescription:
+      "Estimate single-wide and double-wide mobile home roof replacement cost (elastomeric coating, metal roof-over, or TPO membrane).",
+    h1: "Mobile Home Roof Replacement Calculator",
+    subtitle:
+      "Estimate roof replacement costs for single-wide and double-wide manufactured homes across elastomeric coat, metal roof-over, and TPO.",
+    badge: "Single & Double-Wide Homes",
+    primaryDimLabel: "Home Length (Ft)",
+    secondaryDimLabel: "Home Width (Ft)",
+    defaultPrimaryDim: 56,
+    defaultSecondaryDim: 28,
+    defaultExtraParam: 0,
+    defaultWastePct: 10,
+    defaultPrepCost: 750,
+    unitCoverage: 100,
+    unitCoverageLabel: "Roofing Squares (100 sq ft/sq)",
+    tiers: [
+      { label: "Silicone / Elastomeric Roof Coat", materialRate: 1.45, laborRate: 1.85 },
+      { label: "Insulated Metal Roof-Over", materialRate: 3.1, laborRate: 3.4 },
+      { label: "Full TPO / Standing Seam Replacement", materialRate: 4.4, laborRate: 4.8 },
+    ],
+    highlights: [
+      "Pre-sized for standard double-wide (28×56) and single-wide (14×60) manufactured home footprints.",
+      "Compares budget elastomeric recoating against permanent insulated metal roof-over systems.",
+    ],
+    faqs: [
+      {
+        q: "How much does a double-wide mobile home roof replacement cost?",
+        a: "A double-wide (1,500–1,600 sq ft) typically costs $5,500–$7,500 for an elastomeric coat, or $10,500–$16,000 for an insulated metal roof-over or TPO system.",
       },
     ],
   },

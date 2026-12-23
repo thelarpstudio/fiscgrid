@@ -196,4 +196,70 @@ export const MARGIN_TOOLS: MarginToolConfig[] = [
       },
     ],
   },
+  {
+    slug: "cogs-calculator",
+    mode: "margin",
+    name: "COGS Calculator",
+    title: "COGS Calculator (Cost of Goods Sold) & Unit Margin | FiscGrid",
+    metaDescription:
+      "Calculate Cost of Goods Sold (COGS) margin, target selling price, markup %, and net profit per unit for e-commerce, wholesale, and retail.",
+    h1: "Cost of Goods Sold (COGS) & Margin Calculator",
+    subtitle:
+      "Determine your optimal retail price and net unit profit from landed Cost of Goods Sold (COGS), payment fees, and target gross margin.",
+    badge: "Unit Economics & COGS",
+    defaultCost: 22,
+    defaultMarkupPct: 150,
+    defaultMarginPct: 60,
+    defaultSellingPrice: 55,
+    defaultFeePct: 2.9,
+    defaultFixedFee: 0.3,
+    presets: [
+      { label: "DTC E-Commerce Brand (65% Margin)", cost: 18, primaryValue: 65, feePercent: 2.9, fixedFee: 0.3 },
+      { label: "Retail / Wholesale (50% Margin)", cost: 25, primaryValue: 50, feePercent: 2.6, fixedFee: 0.1 },
+      { label: "High-Turn Consumer Goods (35% Margin)", cost: 14, primaryValue: 35, feePercent: 2.9, fixedFee: 0.3 },
+    ],
+    highlights: [
+      "Converts your landed COGS (manufacturing + freight + duties) into an exact selling price for your target margin.",
+      "Shows a 5-tier Pricing & Margin Sensitivity Matrix so you can test discounts without eroding profit.",
+    ],
+    faqs: [
+      {
+        q: "What should be included in Cost of Goods Sold (COGS)?",
+        a: "Include direct raw materials, manufacturing/assembly cost, inbound freight, customs duties, and primary product packaging—excluding indirect overhead like rent or marketing.",
+      },
+    ],
+  },
+  {
+    slug: "overhead-cost-calculator",
+    mode: "markup",
+    name: "Overhead Cost Calculator",
+    title: "Overhead Cost & Pricing Calculator (2026) — Markup & Margin | FiscGrid",
+    metaDescription:
+      "Factor business overhead and direct costs into your pricing. Calculate required markup %, gross margin, and net profit per job or unit.",
+    h1: "Overhead Cost & Profit Pricing Calculator",
+    subtitle:
+      "Ensure your pricing covers both direct job costs and shop/business overhead—with instant margin and markup sensitivity tables.",
+    badge: "Job & Shop Overhead",
+    defaultCost: 120,
+    defaultMarkupPct: 65,
+    defaultMarginPct: 39.39,
+    defaultSellingPrice: 198,
+    defaultFeePct: 0,
+    defaultFixedFee: 0,
+    presets: [
+      { label: "Service Agency / Studio (80% Markup)", cost: 250, primaryValue: 80 },
+      { label: "Contractor / Trade Shop (55% Markup)", cost: 400, primaryValue: 55 },
+      { label: "Retail / Brick & Mortar (100% Markup)", cost: 50, primaryValue: 100 },
+    ],
+    highlights: [
+      "Prevents underpricing by showing the exact gap between direct cost markup and true gross margin.",
+      "Export a Pricing & Margin Sensitivity Matrix CSV or PDF for team pricing reviews.",
+    ],
+    faqs: [
+      {
+        q: "How do I factor overhead into my product or service markup?",
+        a: "First calculate your overhead rate as a percentage of direct costs, add it to your base unit cost, and then apply your target profit markup on top.",
+      },
+    ],
+  },
 ];

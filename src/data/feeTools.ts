@@ -231,4 +231,73 @@ export const FEE_TOOLS: FeeToolConfig[] = [
       },
     ],
   },
+  {
+    slug: "paypal-fee-calculator",
+    platform: "stripe",
+    name: "PayPal Fee Calculator",
+    title: "PayPal Fee Calculator (2026) — Goods & Services + Reverse Mode | FiscGrid",
+    metaDescription:
+      "Calculate 2026 PayPal fees (2.99% + $0.49, 3.49% + $0.49 checkout, 2.29% QR) or use Reverse Mode to find how much to invoice to receive your exact payout.",
+    h1: "PayPal Fee & Reverse Payout Calculator",
+    subtitle:
+      "Calculate PayPal Goods & Services, Checkout, and International fees—or reverse-calculate what to request so you receive your full net amount.",
+    badge: "Includes Reverse Invoice Mode",
+    defaultSalePrice: 250,
+    defaultShippingCharged: 0,
+    defaultItemCost: 0,
+    defaultShippingCost: 0,
+    supportsReverseMode: true,
+    presets: [
+      { label: "Standard Goods & Services / Invoicing (2.99% + $0.49)", feePercent: 2.99, fixedFee: 0.49 },
+      { label: "PayPal Checkout / Guest Card (3.49% + $0.49)", feePercent: 3.49, fixedFee: 0.49 },
+      { label: "International Commercial (+1.5% → 4.49% + $0.49)", feePercent: 4.49, fixedFee: 0.49 },
+      { label: "In-Person QR Code >$10 (2.29% + $0.09)", feePercent: 2.29, fixedFee: 0.09 },
+    ],
+    highlights: [
+      "Updated with 2026 PayPal US commercial rates (2.99% + $0.49 for invoicing, 3.49% + $0.49 for Checkout).",
+      "Toggle Reverse Mode to pass PayPal processing fees cleanly onto client invoices.",
+    ],
+    faqs: [
+      {
+        q: "How much does PayPal charge for Goods & Services in 2026?",
+        a: "PayPal charges 2.99% + $0.49 for standard Goods & Services and PayPal Invoicing, and 3.49% + $0.49 for PayPal Checkout / Venmo / guest card payments in the US.",
+      },
+      {
+        q: "How do I avoid losing money to PayPal fees when invoicing clients?",
+        a: "Switch on Reverse Mode above to calculate the exact gross invoice amount so that after PayPal deducts 2.99% + $0.49, you still receive your full desired payout.",
+      },
+    ],
+  },
+  {
+    slug: "etsy-fee-calculator",
+    platform: "ebay",
+    name: "Etsy Fee Calculator",
+    title: "Etsy Fee Calculator (2026) — 6.5% Transaction, Payment & Profit | FiscGrid",
+    metaDescription:
+      "Calculate 2026 Etsy seller fees (6.5% transaction fee, 3% + $0.25 Etsy Payments, $0.20 listing fee, and 12–15% Offsite Ads) plus net profit.",
+    h1: "Etsy Seller Fee & Profit Calculator",
+    subtitle:
+      "Estimate Etsy's 6.5% transaction fee, 3% + $0.25 payment processing, $0.20 listing fee, shipping costs, and optional Offsite Ads.",
+    badge: "Updated 2026 Etsy Rates",
+    defaultSalePrice: 45,
+    defaultShippingCharged: 5,
+    defaultItemCost: 12,
+    defaultShippingCost: 4.75,
+    supportsReverseMode: false,
+    presets: [
+      { label: "Standard US Etsy Sale (9.5% + $0.45 incl. Listing)", feePercent: 9.5, fixedFee: 0.45 },
+      { label: "Etsy + Offsite Ads 15% (<$10k/yr shop)", feePercent: 24.5, fixedFee: 0.45 },
+      { label: "Etsy + Offsite Ads 12% (>$10k/yr shop)", feePercent: 21.5, fixedFee: 0.45 },
+    ],
+    highlights: [
+      "Combines Etsy's 6.5% Transaction Fee (applied to item + shipping) with 3% + $0.25 Etsy Payments and the $0.20 listing fee.",
+      "Includes preset tiers for Etsy Offsite Ads (12% or 15%) and custom Promoted/Etsy Ads rate.",
+    ],
+    faqs: [
+      {
+        q: "What percentage does Etsy take per sale in 2026?",
+        a: "Etsy charges a 6.5% transaction fee on the total order (item + shipping), plus 3% + $0.25 for Etsy Payments (US) and a $0.20 listing renewal fee—totaling roughly 9.5% + $0.45.",
+      },
+    ],
+  },
 ];

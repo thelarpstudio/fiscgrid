@@ -122,6 +122,45 @@ export function CostEstimatorEngine({
       quantityDisplay = `${stdWin} standard + ${bayWin} oversize`;
       secondaryMetricLabel = "Total Window Units";
       secondaryMetricValue = `${stdWin + bayWin} windows`;
+    } else if (config.calcType === "linear_gutter") {
+      const linearFt = p;
+      const downspouts = Math.round(s);
+      const sections = Math.ceil(linearFt / 10);
+      baseUnitsForRate = Math.max(1, linearFt);
+      materialCost =
+        linearFt * wasteMult * selectedTier.materialRate + downspouts * 38;
+      laborCost = includeLabor
+        ? linearFt * selectedTier.laborRate + downspouts * 45
+        : 0;
+      quantityDisplay = `${linearFt} linear ft (${downspouts} downspouts)`;
+      secondaryMetricLabel = "10-ft Gutter Runs";
+      secondaryMetricValue = `${sections} sections / ${downspouts} downspouts`;
+    } else if (config.calcType === "solar") {
+      const kwSize = Math.max(1, p);
+      const panels = Math.max(1, Math.round(s || kwSize * 2.5));
+      baseUnitsForRate = kwSize;
+      const grossSystemCost =
+        kwSize * 1000 * (selectedTier.materialRate + (includeLabor ? selectedTier.laborRate : 0));
+      const itcCredit = grossSystemCost * 0.3;
+      materialCost = kwSize * 1000 * selectedTier.materialRate;
+      laborCost = includeLabor ? kwSize * 1000 * selectedTier.laborRate : 0;
+      quantityDisplay = `${kwSize} kW (${panels} panels)`;
+      secondaryMetricLabel = "30% Federal Solar Tax Credit";
+      secondaryMetricValue = `-$${itcCredit.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+    } else if (config.calcType === "deck_stairs") {
+      const totalRiseIn = Math.max(12, p);
+      const widthFt = Math.max(3, s);
+      const risers = Math.max(2, Math.round(totalRiseIn / 7.5));
+      const treads = risers - 1;
+      const stringers = Math.max(3, Math.ceil((widthFt * 12) / 16) + 1);
+      baseUnitsForRate = risers;
+      materialCost =
+        (treads * widthFt * selectedTier.materialRate + stringers * 42) *
+        wasteMult;
+      laborCost = includeLabor ? risers * selectedTier.laborRate : 0;
+      quantityDisplay = `${risers} risers (${(totalRiseIn / risers).toFixed(1)}" rise) • ${treads * 10}" run`;
+      secondaryMetricLabel = "Treads / Stringers Needed";
+      secondaryMetricValue = `${treads} treads / ${stringers} stringers`;
     } else {
       // moving
       const miles = p;
@@ -449,12 +488,17 @@ export function CostEstimatorEngine({
                 <span className="text-slate-400">All-In Unit Rate</span>
                 <span className="font-bold text-emerald-400">
                   ${result.costPerUnit.toFixed(2)} /{" "}
-                  {config.calcType === "linear_fence"
+                  {config.calcType === "linear_fence" ||
+                  config.calcType === "linear_gutter"
                     ? "lin ft"
                     : config.calcType === "windows"
                     ? "window"
                     : config.calcType === "moving"
                     ? "bedroom"
+                    : config.calcType === "solar"
+                    ? "kW"
+                    : config.calcType === "deck_stairs"
+                    ? "step"
                     : "sq ft"}
                 </span>
               </div>

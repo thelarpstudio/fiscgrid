@@ -155,7 +155,7 @@ export default function HubPage() {
               <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search 30+ calculators (e.g. eBay, Markup, 3D Print, Fence, Tile, Gas Cost, CA DMV)..."
+                placeholder="Search 50 calculators (e.g. eBay, PayPal, Etsy, Roof, Deck, Solar, Texas DMV)..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm shadow-sm focus:border-emerald-500 focus:outline-none"
