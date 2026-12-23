@@ -17,6 +17,7 @@ import { FEE_TOOLS } from "@/data/feeTools";
 import { MARGIN_TOOLS } from "@/data/marginTools";
 import { PRICING_TOOLS } from "@/data/pricingTools";
 import { COST_TOOLS } from "@/data/costTools";
+import { AUTO_TOOLS } from "@/data/autoTools";
 import { ProModal } from "@/components/ProModal";
 import { trackEvent } from "@/lib/analytics";
 
@@ -64,6 +65,16 @@ export default function HubPage() {
     );
   }, [query]);
 
+  const filteredAutoTools = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return AUTO_TOOLS;
+    return AUTO_TOOLS.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) ||
+        t.subtitle.toLowerCase().includes(q)
+    );
+  }, [query]);
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
@@ -89,6 +100,9 @@ export default function HubPage() {
             </Link>
             <Link href="/cost/fence-cost-calculator" className="hover:text-amber-600">
               Project Cost
+            </Link>
+            <Link href="/auto/gas-cost-trip-calculator" className="hover:text-sky-600">
+              Auto &amp; DMV
             </Link>
           </nav>
 
@@ -125,7 +139,7 @@ export default function HubPage() {
               <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search calculators (e.g. eBay, Markup, 3D Print, Fence, Tile, Concrete, Roof, Moving)..."
+                placeholder="Search 30+ calculators (e.g. eBay, Markup, 3D Print, Fence, Tile, Gas Cost, CA DMV)..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm shadow-sm focus:border-emerald-500 focus:outline-none"
@@ -138,7 +152,8 @@ export default function HubPage() {
         {filteredFeeTools.length === 0 &&
           filteredMarginTools.length === 0 &&
           filteredPricingTools.length === 0 &&
-          filteredCostTools.length === 0 && (
+          filteredCostTools.length === 0 &&
+          filteredAutoTools.length === 0 && (
           <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
             <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center">
               <p className="text-sm font-semibold text-slate-700">
@@ -318,26 +333,46 @@ export default function HubPage() {
           </section>
         )}
 
-        {/* Upcoming Pillars Roadmap */}
-        <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">
-            Expanding Pillars (Next Batch)
-          </h2>
-          <div className="mt-3 grid gap-4 sm:grid-cols-1 max-w-md">
-            {[
-              { icon: Truck, title: "Auto & DMV Fees", desc: "Trip Gas Cost & State DMV Registration" },
-            ].map((p) => (
-              <div
-                key={p.title}
-                className="rounded-2xl border border-dashed border-slate-200 bg-white/60 p-4 opacity-80"
-              >
-                <p.icon className="h-5 w-5 text-slate-400" />
-                <div className="mt-2 text-sm font-bold text-slate-800">{p.title}</div>
-                <p className="mt-1 text-xs text-slate-500">{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Pillar 5: Live Now */}
+        {filteredAutoTools.length > 0 && (
+          <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+            <div className="flex items-center gap-2">
+              <Truck className="h-5 w-5 text-sky-600" />
+              <h2 className="text-xl font-bold text-slate-900">
+                Pillar 5: Auto, Trip &amp; DMV Fees
+              </h2>
+              <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800">
+                LIVE
+              </span>
+            </div>
+
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredAutoTools.map((tool) => (
+                <Link
+                  key={tool.slug}
+                  href={`/auto/${tool.slug}`}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-sky-500 hover:shadow-md"
+                >
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-700">
+                      {tool.badge}
+                    </span>
+                    <h3 className="mt-1.5 text-base font-bold text-slate-900 group-hover:text-sky-700">
+                      {tool.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      {tool.subtitle}
+                    </p>
+                  </div>
+                  <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-sky-600">
+                    Open Calculator
+                    <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <footer className="mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
