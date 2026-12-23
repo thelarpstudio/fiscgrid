@@ -5,7 +5,7 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fiscgrid.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fiscgrid.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

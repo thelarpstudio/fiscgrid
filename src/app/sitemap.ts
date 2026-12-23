@@ -7,7 +7,7 @@ import { AUTO_TOOLS } from "@/data/autoTools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://fiscgrid.vercel.app";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://fiscgrid.com";
   const staticRoutes = ["", "/privacy", "/terms"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

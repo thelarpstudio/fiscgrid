@@ -79,7 +79,7 @@ export default function HubPage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "FiscGrid",
-    url: "https://fiscgrid.vercel.app",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://fiscgrid.com",
     publisher: {
       "@type": "Organization",
       name: "PT THE LARP STUDIO",
