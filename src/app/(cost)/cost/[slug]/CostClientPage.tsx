@@ -100,6 +100,39 @@ export function CostClientPage({ tool }: { tool: CostToolConfig }) {
         <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-lg font-bold text-slate-900">
+              {tool.name} Tier Comparison (2026)
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Quick estimate for standard project scope ({tool.defaultPrimaryDim} × {tool.defaultSecondaryDim}).
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                    <th className="py-2 font-semibold">Material / Service Tier</th>
+                    <th className="py-2 font-semibold">Material Rate</th>
+                    <th className="py-2 font-semibold">Labor Rate</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {tool.tiers.map((t) => (
+                    <tr key={t.label}>
+                      <td className="py-2.5 font-semibold">{t.label}</td>
+                      <td className="py-2.5">${t.materialRate.toFixed(2)}</td>
+                      <td className="py-2.5 font-bold text-amber-700">
+                        ${t.laborRate.toFixed(2)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-bold text-slate-900">
               How {tool.name} Works
             </h2>
             <ul className="mt-3 space-y-2.5 text-sm text-slate-600">

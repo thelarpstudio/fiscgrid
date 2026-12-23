@@ -97,6 +97,78 @@ export function AutoClientPage({ tool }: { tool: AutoToolConfig }) {
         <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-lg font-bold text-slate-900">
+              {tool.name} Quick Reference Table (2026)
+            </h2>
+            <div className="mt-4 overflow-x-auto">
+              {tool.mode === "gas" ? (
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                      <th className="py-2 font-semibold">Trip Distance</th>
+                      <th className="py-2 font-semibold">Fuel Needed ({tool.defaults.secondaryValue} MPG)</th>
+                      <th className="py-2 font-semibold">Est. Gas Cost (${tool.defaults.thirdValue}/gal)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    {[100, 250, 500, 1000].map((mi) => {
+                      const gal = mi / tool.defaults.secondaryValue;
+                      const cost = gal * tool.defaults.thirdValue;
+                      return (
+                        <tr key={mi}>
+                          <td className="py-2.5 font-semibold">{mi.toLocaleString("en-US")} miles</td>
+                          <td className="py-2.5">{gal.toFixed(1)} gal</td>
+                          <td className="py-2.5 font-bold text-sky-700">${cost.toFixed(2)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              ) : (
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                      <th className="py-2 font-semibold">Vehicle Value</th>
+                      <th className="py-2 font-semibold">Est. Annual Renewal</th>
+                      <th className="py-2 font-semibold">Est. Purchase Total (incl. Tax)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    {[15000, 25000, 35000, 50000].map((val) => {
+                      const isCa = tool.mode === "ca_dmv";
+                      const tif = !isCa
+                        ? 0
+                        : val < 25000
+                        ? 57
+                        : val < 35000
+                        ? 114
+                        : 143;
+                      const vlf = val * ((tool.defaults.extraRate ?? 0) / 100);
+                      const renewal = tool.defaults.thirdValue + tif + vlf;
+                      const title = tool.defaultTitleFee ?? (isCa ? 15 : 33);
+                      const purchase =
+                        renewal + title + val * (tool.defaults.secondaryValue / 100);
+                      return (
+                        <tr key={val}>
+                          <td className="py-2.5 font-semibold">
+                            ${val.toLocaleString("en-US")}
+                          </td>
+                          <td className="py-2.5">${renewal.toFixed(2)} / yr</td>
+                          <td className="py-2.5 font-bold text-sky-700">
+                            ${purchase.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-bold text-slate-900">
               How {tool.name} Works
             </h2>
             <ul className="mt-3 space-y-2.5 text-sm text-slate-600">

@@ -97,6 +97,55 @@ export function PricingClientPage({ tool }: { tool: PricingToolConfig }) {
         <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-lg font-bold text-slate-900">
+              {tool.name} Margin Reference Table (2026)
+            </h2>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                    <th className="py-2 font-semibold">Target Profit Margin</th>
+                    <th className="py-2 font-semibold">Production Cost</th>
+                    <th className="py-2 font-semibold">Suggested Quote</th>
+                    <th className="py-2 font-semibold">Estimated Profit</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {(() => {
+                    const d = tool.defaults;
+                    const baseMat =
+                      (d.materialUnits / tool.materialDivisor) * d.materialUnitCost;
+                    const totalCost =
+                      baseMat * (1 + d.wastePct / 100) +
+                      d.laborHours * d.laborRate +
+                      d.machineHours * d.machineRate +
+                      d.packagingCost +
+                      d.fixedOverhead;
+                    return [35, 50, 60, 70].map((mPct) => {
+                      const quote = totalCost / (1 - mPct / 100);
+                      const profit = quote - totalCost;
+                      return (
+                        <tr key={mPct}>
+                          <td className="py-2.5 font-semibold">{mPct}%</td>
+                          <td className="py-2.5">${totalCost.toFixed(2)}</td>
+                          <td className="py-2.5 font-bold text-violet-700">
+                            ${quote.toFixed(2)}
+                          </td>
+                          <td className="py-2.5 text-emerald-700">
+                            ${profit.toFixed(2)}
+                          </td>
+                        </tr>
+                      );
+                    });
+                  })()}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-bold text-slate-900">
               How {tool.name} Works
             </h2>
             <ul className="mt-3 space-y-2.5 text-sm text-slate-600">

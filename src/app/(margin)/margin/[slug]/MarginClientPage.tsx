@@ -97,6 +97,74 @@ export function MarginClientPage({ tool }: { tool: MarginToolConfig }) {
         <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-lg font-bold text-slate-900">
+              {tool.name} Quick Reference Table (2026)
+            </h2>
+            <div className="mt-4 overflow-x-auto">
+              {tool.mode === "cpm" ? (
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                      <th className="py-2 font-semibold">Impressions</th>
+                      <th className="py-2 font-semibold">Est. Ad Spend ($12.50 CPM)</th>
+                      <th className="py-2 font-semibold">Est. Clicks (1.5% CTR)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    {[50000, 100000, 250000, 500000].map((imps) => (
+                      <tr key={imps}>
+                        <td className="py-2.5 font-semibold">
+                          {imps.toLocaleString("en-US")}
+                        </td>
+                        <td className="py-2.5 font-bold text-indigo-700">
+                          ${((imps / 1000) * 12.5).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                        </td>
+                        <td className="py-2.5">
+                          {Math.round(imps * 0.015).toLocaleString("en-US")}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                      <th className="py-2 font-semibold">Target Gross Margin</th>
+                      <th className="py-2 font-semibold">Required Markup %</th>
+                      <th className="py-2 font-semibold">
+                        Price (on ${tool.defaultCost} Cost)
+                      </th>
+                      <th className="py-2 font-semibold">Gross Profit</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    {[25, 40, 50, 65].map((mPct) => {
+                      const price = tool.defaultCost / (1 - mPct / 100);
+                      const profit = price - tool.defaultCost;
+                      const markup = (profit / tool.defaultCost) * 100;
+                      return (
+                        <tr key={mPct}>
+                          <td className="py-2.5 font-semibold">{mPct}%</td>
+                          <td className="py-2.5">{markup.toFixed(1)}%</td>
+                          <td className="py-2.5 font-bold text-indigo-700">
+                            ${price.toFixed(2)}
+                          </td>
+                          <td className="py-2.5 text-emerald-700">
+                            ${profit.toFixed(2)}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-bold text-slate-900">
               How {tool.name} Works
             </h2>
             <ul className="mt-3 space-y-2.5 text-sm text-slate-600">

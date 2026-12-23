@@ -97,6 +97,69 @@ export function FeeClientPage({ tool }: { tool: FeeToolConfig }) {
         <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-lg font-bold text-slate-900">
+              {tool.name} Quick Reference Table (2026)
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Based on {tool.presets[0].label}.
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                    <th className="py-2 font-semibold">
+                      {tool.platform === "copart"
+                        ? "Winning Bid"
+                        : tool.supportsReverseMode
+                        ? "Target Payout"
+                        : "Sale Price"}
+                    </th>
+                    <th className="py-2 font-semibold">Est. Platform Fees</th>
+                    <th className="py-2 font-semibold">
+                      {tool.platform === "copart"
+                        ? "Out-The-Door (excl. tow)"
+                        : tool.supportsReverseMode
+                        ? "Invoice Amount"
+                        : "Payout Before COGS"}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  {(tool.platform === "copart"
+                    ? [1500, 3000, 5000, 10000]
+                    : [25, 50, 100, 500]
+                  ).map((amt) => {
+                    const p = tool.presets[0];
+                    const rate = p.feePercent / 100;
+                    const fee = tool.supportsReverseMode
+                      ? (amt + p.fixedFee) / (1 - rate) - amt
+                      : amt * rate + p.fixedFee;
+                    const netOrTotal =
+                      tool.platform === "copart" || tool.supportsReverseMode
+                        ? amt + fee
+                        : amt - fee;
+                    return (
+                      <tr key={amt}>
+                        <td className="py-2.5 font-semibold">
+                          ${amt.toLocaleString("en-US")}
+                        </td>
+                        <td className="py-2.5 text-amber-700">
+                          ${fee.toFixed(2)}
+                        </td>
+                        <td className="py-2.5 font-bold text-emerald-700">
+                          ${netOrTotal.toFixed(2)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 className="text-lg font-bold text-slate-900">
               How {tool.name} Works
             </h2>
             <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
