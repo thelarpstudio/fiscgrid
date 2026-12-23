@@ -139,11 +139,9 @@ export function CostEstimatorEngine({
       const kwSize = Math.max(1, p);
       const panels = Math.max(1, Math.round(s || kwSize * 2.5));
       baseUnitsForRate = kwSize;
-      const grossSystemCost =
-        kwSize * 1000 * (selectedTier.materialRate + (includeLabor ? selectedTier.laborRate : 0));
-      const itcCredit = grossSystemCost * 0.3;
       materialCost = kwSize * 1000 * selectedTier.materialRate;
       laborCost = includeLabor ? kwSize * 1000 * selectedTier.laborRate : 0;
+      const itcCredit = (materialCost + laborCost + Math.max(0, prepCost)) * 0.3;
       quantityDisplay = `${kwSize} kW (${panels} panels)`;
       secondaryMetricLabel = "30% Federal Solar Tax Credit";
       secondaryMetricValue = `-$${itcCredit.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;

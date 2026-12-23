@@ -17,6 +17,7 @@ export interface AutoToolConfig {
   h1: string;
   subtitle: string;
   badge: string;
+  defaultTitleFee?: number;
   defaults: AutoPreset;
   presets: AutoPreset[];
   highlights: string[];
@@ -227,6 +228,7 @@ export const AUTO_TOOLS: AutoToolConfig[] = [
     subtitle:
       "Estimate Texas TxDMV vehicle registration, county road & bridge fee, $33 title application, and 6.25% motor vehicle sales tax.",
     badge: "2026 Texas TxDMV Rates",
+    defaultTitleFee: 33,
     defaults: {
       label: "Standard Passenger Car ($28,000, 6.25% Tax)",
       primaryValue: 28000,
@@ -261,6 +263,7 @@ export const AUTO_TOOLS: AutoToolConfig[] = [
     subtitle:
       "Estimate Florida FLHSMV registration, the $225 first-time Florida plate fee, title fee, and 6% state sales tax.",
     badge: "2026 Florida FLHSMV Rates",
+    defaultTitleFee: 75.25,
     defaults: {
       label: "New Florida Plate ($28,000, 6% Tax)",
       primaryValue: 28000,
@@ -294,6 +297,7 @@ export const AUTO_TOOLS: AutoToolConfig[] = [
     subtitle:
       "Calculate New York State DMV registration fees, $50 title, plate fees, and county sales tax before buying or renewing.",
     badge: "2026 New York DMV Rates",
+    defaultTitleFee: 50,
     defaults: {
       label: "NY Passenger Vehicle ($28,000, 8% Avg Tax)",
       primaryValue: 28000,
@@ -326,6 +330,7 @@ export const AUTO_TOOLS: AutoToolConfig[] = [
     subtitle:
       "Calculate Colorado's weight-based registration plus the annual Specific Ownership Tax (SOT) and state sales tax.",
     badge: "2026 Colorado DMV Rates",
+    defaultTitleFee: 7.2,
     defaults: {
       label: "New / Year 1-2 Vehicle ($32,000)",
       primaryValue: 32000,
@@ -358,6 +363,7 @@ export const AUTO_TOOLS: AutoToolConfig[] = [
     subtitle:
       "Estimate Washington vehicle registration tabs, 1.1% Sound Transit RTA excise tax, and state/local motor vehicle sales tax.",
     badge: "2026 Washington DOL Rates",
+    defaultTitleFee: 15,
     defaults: {
       label: "Seattle / King County (1.1% RTA + 10.3% Tax)",
       primaryValue: 30000,
@@ -390,6 +396,7 @@ export const AUTO_TOOLS: AutoToolConfig[] = [
     subtitle:
       "Estimate Illinois Secretary of State $151 annual license plate renewal, $165 title fee, and state/county sales tax.",
     badge: "2026 Illinois SOS Rates",
+    defaultTitleFee: 165,
     defaults: {
       label: "Standard IL Passenger ($25,000, 6.25% Tax)",
       primaryValue: 25000,

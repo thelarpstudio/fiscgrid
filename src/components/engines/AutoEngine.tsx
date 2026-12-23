@@ -36,7 +36,9 @@ export function AutoEngine({
   const [passengers, setPassengers] = useState(1);
   const [isPurchase, setIsPurchase] = useState(true);
   const [isEv, setIsEv] = useState(false);
-  const [titleFee, setTitleFee] = useState(isCaDmv ? 15 : 33);
+  const [titleFee, setTitleFee] = useState(
+    config.defaultTitleFee ?? (isCaDmv ? 15 : 33)
+  );
   const [copied, setCopied] = useState(false);
 
   const gasResult = useMemo(() => {
@@ -121,7 +123,7 @@ export function AutoEngine({
     setPassengers(1);
     setIsPurchase(true);
     setIsEv(false);
-    setTitleFee(isCaDmv ? 15 : 33);
+    setTitleFee(config.defaultTitleFee ?? (isCaDmv ? 15 : 33));
   };
 
   const handleExportCSV = () => {
