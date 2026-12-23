@@ -277,7 +277,6 @@ export const COST_TOOLS: CostToolConfig[] = [
     defaultSecondaryDim: 14,
     defaultExtraParam: 0,
     defaultWastePct: 10,
-    defaultExtraParamUnused: undefined,
     defaultPrepCost: 120,
     unitCoverage: 9,
     unitCoverageLabel: "Square Yards Needed (9 sq ft/yd)",
@@ -296,7 +295,7 @@ export const COST_TOOLS: CostToolConfig[] = [
         a: "Installed carpet + 8-lb padding typically costs $3.90–$6.50/sq ft for standard nylon and $8–$11/sq ft for premium wool.",
       },
     ],
-  } as CostToolConfig,
+  },
   {
     slug: "interior-painting-cost-calculator",
     calcType: "painting",

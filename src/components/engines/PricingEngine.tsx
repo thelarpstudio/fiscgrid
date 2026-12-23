@@ -151,7 +151,11 @@ export function PricingEngine({
       ],
       ["Total Estimated Profit", `$${result.totalBatchProfit.toFixed(2)}`],
     ];
-    const csv = rows.map((r) => r.join(",")).join("\n");
+    const csv = rows
+      .map((r) =>
+        r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+      )
+      .join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -240,7 +244,8 @@ export function PricingEngine({
                 materialUnits === p.materialUnits &&
                 materialUnitCost === p.materialUnitCost &&
                 laborHours === p.laborHours &&
-                batchQty === p.batchQty;
+                batchQty === p.batchQty &&
+                targetMarginPct === p.targetMarginPct;
               return (
                 <button
                   key={p.label}

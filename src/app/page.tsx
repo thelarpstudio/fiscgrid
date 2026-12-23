@@ -75,8 +75,24 @@ export default function HubPage() {
     );
   }, [query]);
 
+  const hubJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "FiscGrid",
+    url: "https://fiscgrid.vercel.app",
+    publisher: {
+      "@type": "Organization",
+      name: "PT THE LARP STUDIO",
+      email: "thelarpstudio@gmail.com",
+    },
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hubJsonLd) }}
+      />
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">

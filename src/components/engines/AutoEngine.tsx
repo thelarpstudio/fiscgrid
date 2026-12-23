@@ -152,7 +152,11 @@ export function AutoEngine({
           ["Total Estimated DMV Cost", `$${dmvResult.totalDmvCost.toFixed(2)}`],
         ];
 
-    const csv = rows.map((r) => r.join(",")).join("\n");
+    const csv = rows
+      .map((r) =>
+        r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+      )
+      .join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -193,6 +197,7 @@ export function AutoEngine({
           ["Base Registration / CHP", `$${dmvResult.baseReg.toFixed(2)}`],
           ...(isCaDmv ? ([["CA TIF Fee", `$${dmvResult.caTif.toFixed(2)}`]] as [string, string][]) : []),
           ["VLF / Ad-Valorem Tax", `$${dmvResult.vlfOrAdValorem.toFixed(2)}`],
+          ...(dmvResult.evFee > 0 ? ([["EV Road Improvement Fee", `$${dmvResult.evFee.toFixed(2)}`]] as [string, string][]) : []),
           ["Title & Sales Tax", `$${(dmvResult.appliedTitleFee + dmvResult.salesTax).toFixed(2)}`],
           ["Total Estimated DMV Cost", `$${dmvResult.totalDmvCost.toFixed(2)}`],
         ];
@@ -292,7 +297,7 @@ export function AutoEngine({
                   step="1"
                   value={secondaryValue}
                   onChange={(e) =>
-                    setSecondaryValue(Number(e.target.value) || 1)
+                    setSecondaryValue(Number(e.target.value) || 0)
                   }
                   className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold focus:border-sky-500 focus:outline-none"
                 />

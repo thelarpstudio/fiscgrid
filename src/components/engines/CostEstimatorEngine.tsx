@@ -183,7 +183,11 @@ export function CostEstimatorEngine({
       ["Prep / Permits / Haul-Away", `$${prepCost.toFixed(2)}`],
       ["Total Project Estimate", `$${result.totalEstimate.toFixed(2)}`],
     ];
-    const csv = rows.map((r) => r.join(",")).join("\n");
+    const csv = rows
+      .map((r) =>
+        r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+      )
+      .join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -215,7 +219,13 @@ export function CostEstimatorEngine({
       ["Materials Cost", `$${result.materialCost.toFixed(2)}`],
       ["Installation / Crew Labor", `$${result.laborCost.toFixed(2)}`],
       ["Prep, Permits & Disposal", `$${prepCost.toFixed(2)}`],
-      ["TOTAL PROJECT ESTIMATE", `$${result.totalEstimate.toFixed(2)}`],
+      [
+        "TOTAL PROJECT ESTIMATE",
+        `$${result.totalEstimate.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}`,
+      ],
     ];
 
     doc.setFontSize(11);

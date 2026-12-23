@@ -153,6 +153,13 @@ export function CostClientPage({ tool }: { tool: CostToolConfig }) {
                 Contractor Markup Calculator
                 <ArrowRight className="h-3 w-3" />
               </Link>
+              <Link
+                href="/fee/stripe-fee-calculator"
+                className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50/60 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:border-emerald-500"
+              >
+                Stripe Invoice Fee Calculator
+                <ArrowRight className="h-3 w-3" />
+              </Link>
             </div>
           </div>
         </section>

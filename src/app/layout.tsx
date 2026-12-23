@@ -5,9 +5,10 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fiscgrid.vercel.app";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fiscgrid.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: "FiscGrid — Business, Seller & Contractor Estimator Hub",
   description:
     "Free suite of 2026 marketplace fee calculators (eBay, Amazon FBA, Stripe, Square, Copart), profit margin tools, and contractor cost estimators.",
